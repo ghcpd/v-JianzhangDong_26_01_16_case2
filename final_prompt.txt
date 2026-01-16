@@ -1,0 +1,205 @@
+You are a senior frontend engineer. Generate a complete UI Case sample according to the following requirements:
+
+## 1. Real-World Use Case
+Personal Game Collection & Play Tracker - A user can track their games, record play status, ratings, and progress, and view interactive insights on their gaming habits.
+
+## 2. Functional Requirements
+Implement the following 5 features in a fully functional application:
+
+(1) Add a Game
+- Users can add a new game with the following fields:
+  - Title (required)
+  - Platform (required)
+  - Genre(s) (multi-select, required)
+  - Play status: Played / Want to Play / Currently Playing (required)
+  - Rating (star-based or numeric)
+  - Optional notes
+
+(2) Edit Game Details
+- Users can update any game information, including:
+  - Progress tracking
+  - Rating updates
+  - Notes modification
+  - All other fields from the add game form
+
+(3) Delete a Game
+- Users can remove a game from their collection
+- Must include a confirmation prompt to prevent accidental deletion
+- Implement proper modal or dialog for confirmation
+
+(4) View Game List
+- Display all games in both table AND card layout options
+- Implement sorting functionality (by title, rating, platform, status, etc.)
+- Implement filtering options (by platform, status, genre)
+- Include search functionality to find games by title
+- Allow users to toggle between grid/card view and table view
+
+(5) Play Summary Dashboard
+- Display statistics:
+  - Total games count
+  - Played vs. Want to Play counts
+  - Currently Playing count
+  - Average rating across all games
+- Include visual charts:
+  - Playtime trends (line or bar chart)
+  - Genre distribution (pie or donut chart)
+  - Platform distribution
+  - Top-rated games list
+  - Most played games list
+
+## 3. Technical Requirements
+
+Programming Language & Framework:
+- React.js with TypeScript (strict mode enabled)
+- Use functional components with React Hooks
+- Proper TypeScript interfaces for all data structures
+
+State Management:
+- Use React Context API or useState for state management
+- Implement proper state lifting where necessary
+
+Page Style & Design:
+- Modern, visually rich card/grid interface
+- Dark gray background (#121212 or similar dark tones)
+- Neon accent colors for progress bars, ratings, and interactive elements (cyan, magenta, green, gold, etc.)
+- Clean and visually appealing layout
+- Responsive design (mobile, tablet, desktop breakpoints)
+- Clear visual hierarchy with proper spacing
+- Smooth transitions and hover effects
+- Glowing effects on interactive elements
+
+Typography & UI Elements:
+- Use modern web fonts (e.g., Inter, Roboto, or similar from Google Fonts)
+- Include detailed comments documenting:
+  - Font families and sizes
+  - Color palette with hex codes
+  - Spacing system (margins, paddings)
+  - Layout principles
+  - Component structure
+
+UI Components:
+- Form inputs with proper validation and error messages
+- Interactive cards with hover states
+- Modal dialogs for confirmations
+- Dropdown menus and multi-select inputs
+- Star rating component
+- Progress bars with percentage display
+- Charts using a library like Recharts, Chart.js, or similar
+
+## 4. Startup Script
+
+Create a `start.bat` file that:
+- Installs dependencies if needed (npm install)
+- Starts the development server (npm run dev)
+- Automatically opens the default browser to view the application
+- Configures the server to run on port 3001
+- Ensures the startup process is simple with no hidden dependencies
+- Works reliably on Windows systems
+
+The batch file should be executable with a single click and handle all setup automatically.
+
+## 5. Documentation
+
+Generate a comprehensive `README.md` file containing:
+
+Project Overview:
+- Description of the Personal Game Collection & Play Tracker use case
+- Target users and benefits
+
+Features Documentation:
+- Detailed list of all 5 features
+- Explanation of how each feature is implemented
+- Technologies and libraries used for each feature
+- Code structure for each feature component
+
+Setup & Installation:
+- Prerequisites (Node.js version, npm, etc.)
+- Step-by-step installation instructions
+- How to run the `start.bat` file
+- Alternative command-line startup instructions
+- Port configuration (3001)
+
+Project Structure:
+- Directory tree showing all files and folders
+- Brief description of each major file/folder's purpose
+
+Dependencies:
+- Complete list of npm packages used
+- Explanation of why each major dependency was chosen
+
+Troubleshooting:
+- Common issues and solutions
+- How to verify the setup is working correctly
+
+The documentation should be clear, well-formatted with proper Markdown syntax, and easy to follow for developers of varying experience levels.
+
+## 6. Additional Requirements
+
+Code Quality:
+- Clean, well-organized code with intuitive naming conventions
+- Comprehensive comments explaining complex logic
+- JSDoc-style comments for functions and components
+- Proper file and folder structure
+- Consistent code formatting
+
+Sample Data:
+- Include realistic sample games (at least 10-15 entries) with varied:
+  - Titles
+  - Platforms (PC, PlayStation, Xbox, Nintendo Switch, Mobile, etc.)
+  - Genres (Action, RPG, Strategy, Adventure, Sports, etc.)
+  - Play statuses
+  - Ratings
+  - Progress percentages
+  - Playtime hours
+  - Notes
+
+Build Configuration:
+- Use Vite as the build tool
+- Configure proper TypeScript settings (tsconfig.json)
+- Set up proper module resolution
+- Configure port 3001 in vite.config.ts
+
+Project Structure:
+```
+project-root/
+├── src/
+│   ├── components/
+│   │   ├── Header.tsx
+│   │   ├── GameList.tsx
+│   │   ├── GameCard.tsx
+│   │   ├── GameTableRow.tsx
+│   │   ├── GameForm.tsx
+│   │   ├── Dashboard.tsx
+│   │   └── ConfirmModal.tsx
+│   ├── data/
+│   │   └── sampleData.ts
+│   ├── styles/
+│   │   └── index.css
+│   ├── types/
+│   │   └── index.ts
+│   ├── App.tsx
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+├── tsconfig.node.json
+├── vite.config.ts
+├── start.bat
+└── README.md
+```
+
+## 7. Deliverables
+
+Create a complete, fully functional application with:
+1. All source files with proper code structure
+2. Complete styling with detailed CSS comments about design choices
+3. Working start.bat script for Windows
+4. Comprehensive README.md documentation
+5. All configuration files (package.json, tsconfig, vite.config)
+6. Sample data file with realistic game entries
+7. All 5 features fully implemented and working
+8. Responsive design working across different screen sizes
+
+The application must be production-ready, well-documented, and immediately runnable using the start.bat file on a Windows machine with Node.js installed. The server must run on port 3001 and automatically open in the browser.
+
+Ensure all code is complete and functional - do not use placeholders, TODO comments, or incomplete implementations. Every feature must be fully working in this single delivery.
