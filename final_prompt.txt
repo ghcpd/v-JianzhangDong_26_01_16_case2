@@ -1,0 +1,381 @@
+You are a senior frontend engineer. Generate a complete, production-ready Personal Game Collection & Play Tracker web application and immediately launch it in the browser after setup.
+
+## Role & Objective
+Create a fully functional React + TypeScript application that allows users to track their game collections, record play status, ratings, and progress, and view interactive insights on their gaming habits. After generating all necessary files, automatically start the development server and open the application in the default browser.
+
+## Real-world Use Case
+A user can manage their personal game library by adding games with detailed information, tracking their play progress, rating games, and viewing analytics about their gaming habits through visual charts and statistics.
+
+## Functional Requirements
+
+Implement the following 5 core features:
+
+### 1. Add a Game
+- Allow users to input and save a new game with:
+  - Title (required)
+  - Platform (e.g., PC, PlayStation, Xbox, Nintendo Switch)
+  - Genre(s) (multiple selection support, e.g., Action, RPG, Strategy, Sports)
+  - Play Status (dropdown: "Played" / "Want to Play" / "Currently Playing")
+  - Rating (0-10 or 1-5 stars)
+  - Optional notes/comments field
+- Validate required fields before saving
+- Provide clear success feedback after adding a game
+
+### 2. Edit Game Details
+- Enable users to modify any existing game information
+- Support updating progress percentage, rating, play status, or notes
+- Pre-populate form with current values when editing
+- Save changes with confirmation feedback
+
+### 3. Delete a Game
+- Provide delete functionality for any game entry
+- Show confirmation prompt before deletion to prevent accidental removal
+- Display clear message indicating which game will be deleted
+- Remove game from list only after user confirms
+
+### 4. View Game List
+- Display all games in a visually rich card or grid layout
+- Implement sorting options (by title, rating, date added, play status)
+- Add filtering capabilities (by platform, genre, play status)
+- Include search functionality (search by title or notes)
+- Show key information on each card: title, platform, rating, play status, genres
+- Use visual indicators (progress bars, rating stars, status badges)
+- Ensure responsive layout that adapts to different screen sizes
+
+### 5. Play Summary Dashboard
+- Display aggregate statistics:
+  - Total number of games in collection
+  - Count of games by play status (Played / Want to Play / Currently Playing)
+  - Average rating across all rated games
+- Include visual charts:
+  - Bar or column chart showing playtime trends (if applicable) or games by platform
+  - Pie or donut chart for genre distribution
+- Make dashboard easily accessible (e.g., as a tab or dedicated section)
+
+## Technical Requirements
+
+### Technology Stack
+- **Framework**: React.js (version 18+)
+- **Language**: TypeScript (strict mode enabled)
+- **Build Tool**: Vite (for fast development and optimized builds)
+- **Styling**: CSS-in-JS or CSS modules (no external UI libraries like Material-UI or Ant Design)
+
+### UI/UX Design Specifications
+
+**Visual Style**: Modern, visually rich card/grid interface with gaming aesthetic
+
+**Color Palette**:
+- Background: Dark gray (#1a1a1a, #2a2a2a, #333333)
+- Accent colors: Neon/vibrant colors for interactive elements
+  - Primary accent: Neon cyan (#00ffff) or electric blue (#0099ff)
+  - Secondary accent: Neon pink/magenta (#ff00ff) or neon green (#00ff00)
+- Progress bars and ratings: Use neon accent colors with subtle glow effects
+- Text: Light gray (#e0e0e0, #f5f5f5) on dark backgrounds for high contrast
+
+**Layout Principles**:
+- Clean, uncluttered interface with clear visual hierarchy
+- Generous whitespace and consistent padding/margins
+- Card-based design with subtle shadows and hover effects
+- Responsive grid layout (3-4 columns on desktop, 2 on tablet, 1 on mobile)
+- Fixed or sticky header/navigation for easy access to features
+- Well-aligned form fields with clear labels and validation feedback
+
+**Typography**:
+- Use modern sans-serif fonts (e.g., Inter, Roboto, or system fonts)
+- Clear font size hierarchy: headings (24-32px), subheadings (18-20px), body (14-16px)
+- Adequate line height (1.5-1.7) for readability
+
+**Interactivity**:
+- Smooth transitions and hover effects on cards and buttons
+- Subtle animations for adding/removing items
+- Visual feedback for all user actions (clicks, hovers, form submissions)
+- Loading states where appropriate
+
+### Code Quality Standards
+- **Clean Code**: Use intuitive, descriptive naming conventions for variables, functions, and components
+- **Comments**: Include comprehensive inline comments explaining:
+  - Component purposes and responsibilities
+  - Complex logic or algorithms
+  - CSS design decisions (fonts, colors, spacing rationale)
+  - Layout structure and responsive breakpoints
+- **Component Structure**: Organize code into reusable, single-responsibility components
+- **Type Safety**: Define TypeScript interfaces/types for all data structures
+- **Error Handling**: Implement proper error handling and user-friendly error messages
+
+### Project Structure
+```
+/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── tsconfig.node.json
+├── vite.config.ts
+├── start.bat
+├── README.md
+├── src/
+│   ├── main.tsx (application entry point)
+│   ├── App.tsx (main component with routing/state management)
+│   ├── index.css (global styles and design system)
+│   ├── types.ts (TypeScript type definitions)
+│   └── components/
+│       ├── GameForm.tsx (add/edit game form)
+│       ├── GameList.tsx (game cards/grid display)
+│       ├── FiltersBar.tsx (search, filter, sort controls)
+│       └── Dashboard.tsx (analytics and charts)
+```
+
+## Startup Script Requirements
+
+Create a `start.bat` file for Windows that:
+- Checks if `node_modules` exists; if not, runs `npm install` (or `pnpm install` / `yarn install`)
+- Starts the Vite development server (`npm run dev`)
+- Automatically opens the default web browser to `http://localhost:5173` (or configured port)
+- Runs with a single double-click or command line execution
+- Includes clear console output indicating startup progress
+- Handles common errors gracefully (e.g., port already in use)
+
+Example implementation approach:
+```batch
+@echo off
+echo Starting Game Collection Tracker...
+if not exist "node_modules" (
+    echo Installing dependencies...
+    call npm install
+)
+echo Starting development server...
+start http://localhost:5173
+npm run dev
+```
+
+## Documentation Requirements
+
+Generate a comprehensive `README.md` file containing:
+
+### 1. Project Overview
+- Brief description of the Personal Game Collection & Play Tracker
+- Real-world use case explanation
+- Screenshot or description of the UI (if applicable)
+
+### 2. Features List
+Detailed explanation of each of the 5 features:
+- **Add a Game**: Describe form fields, validation, and data saved
+- **Edit Game Details**: Explain how editing works and what can be updated
+- **Delete a Game**: Describe confirmation flow and deletion process
+- **View Game List**: Detail sorting, filtering, search capabilities, and layout
+- **Play Summary Dashboard**: Explain statistics shown and chart types used
+
+### 3. Technical Implementation
+- Tech stack used (React, TypeScript, Vite)
+- Key libraries or dependencies (if any)
+- Project structure overview
+- State management approach (e.g., React hooks, Context API)
+
+### 4. Getting Started / How to Run
+
+#### Prerequisites
+- Node.js (version 18+ recommended)
+- npm, pnpm, or yarn package manager
+
+#### Installation & Running
+```markdown
+1. Open the project folder in a terminal or file explorer
+2. Double-click `start.bat` (Windows)
+   OR
+   Run in PowerShell/Command Prompt: `./start.bat` or `start.bat`
+3. The browser will automatically open to http://localhost:5173
+4. If the browser doesn't open, manually navigate to the URL shown in the terminal
+```
+
+#### Manual Alternative
+```bash
+npm install
+npm run dev
+```
+
+### 5. Environment Requirements
+- Specify Node.js version requirements
+- Mention any system-specific considerations
+- Note that the project uses Vite for fast development
+
+### 6. Usage Instructions (Optional)
+- How to add a game (step-by-step)
+- How to filter or search the collection
+- How to view the dashboard
+
+### 7. Design Notes
+- Explanation of color scheme (dark gray + neon accents)
+- Typography choices and rationale
+- Responsive design breakpoints
+
+## Data Management
+
+- Store game collection data in React component state (using `useState` hook)
+- Define a `Game` interface/type with all necessary properties:
+  ```typescript
+  interface Game {
+    id: string | number;
+    title: string;
+    platform: string;
+    genres: string[];
+    playStatus: 'Played' | 'Want to Play' | 'Currently Playing';
+    rating: number;
+    notes?: string;
+    dateAdded: Date | string;
+    hoursPlayed?: number;
+    progressPercentage?: number;
+  }
+  ```
+- Implement CRUD operations (Create, Read, Update, Delete) for games
+- Optional: Add localStorage persistence for data to survive page refreshes
+
+## Chart Implementation
+
+For the dashboard charts, use one of the following lightweight approaches:
+- **Vanilla SVG/Canvas**: Custom-built bar and pie charts (provides full control)
+- **Recharts**: Popular, simple charting library for React (`npm install recharts`)
+- **Chart.js with react-chartjs-2**: Flexible and well-documented (`npm install chart.js react-chartjs-2`)
+
+Ensure charts are:
+- Responsive and adapt to container size
+- Styled consistently with the neon/dark theme
+- Interactive (tooltips on hover showing exact values)
+- Clearly labeled with legends and axes
+
+## Validation & Error Handling
+
+- Validate form inputs before saving (e.g., required fields, rating range)
+- Display inline error messages for invalid inputs
+- Show user-friendly notifications for successful operations (add, edit, delete)
+- Handle edge cases (empty list, no data for charts)
+
+## Step-by-Step Execution Plan
+
+Execute the following steps in order without requiring user confirmation or additional input:
+
+### Step 1: Initialize Project Structure
+- Create `package.json` with React, TypeScript, Vite dependencies
+- Create `tsconfig.json` and `tsconfig.node.json` for TypeScript configuration
+- Create `vite.config.ts` with appropriate settings (port, auto-open browser)
+- Create `index.html` as the entry HTML file
+
+### Step 2: Set Up Source Files
+- Create `src/main.tsx` to bootstrap the React application
+- Create `src/App.tsx` as the main component with state management for games
+- Create `src/index.css` with global styles, design system (color variables, typography, layout)
+- Create `src/types.ts` with TypeScript interfaces (Game, filters, etc.)
+
+### Step 3: Build Core Components
+- Create `src/components/GameForm.tsx`:
+  - Form with all required fields (title, platform, genres, status, rating, notes)
+  - Support both add and edit modes
+  - Validation logic and error display
+  - Submit and cancel handlers
+- Create `src/components/GameList.tsx`:
+  - Card/grid layout for displaying games
+  - Visual representation of rating (stars or bars with neon colors)
+  - Play status badges with appropriate colors
+  - Progress bars for games currently playing
+  - Edit and delete buttons for each game
+- Create `src/components/FiltersBar.tsx`:
+  - Search input field
+  - Filter dropdowns (platform, genre, play status)
+  - Sort dropdown (by title, rating, date added)
+  - Clear filters button
+- Create `src/components/Dashboard.tsx`:
+  - Summary statistics cards (total games, status counts, average rating)
+  - Bar chart for games by platform or playtime trends
+  - Pie/donut chart for genre distribution
+  - Responsive layout for charts
+
+### Step 4: Implement State Management and Logic
+- In `App.tsx`, set up state for:
+  - Games array
+  - Current filter/search criteria
+  - Form mode (add vs. edit) and selected game for editing
+- Implement functions:
+  - `addGame(game: Game)`: Add new game to state
+  - `updateGame(id: string, updatedGame: Game)`: Update existing game
+  - `deleteGame(id: string)`: Remove game after confirmation
+  - `filterGames()`: Apply search and filter criteria to games list
+  - `sortGames()`: Sort games based on selected criteria
+- Wire up component props and callbacks
+
+### Step 5: Apply Styling
+- Define CSS variables in `index.css` for colors, spacing, typography
+- Style each component with dark gray backgrounds and neon accents
+- Ensure progress bars and ratings use vibrant colors with subtle glow effects
+- Make layout responsive with media queries
+- Add hover effects, transitions, and animations
+- Include detailed CSS comments explaining design decisions
+
+### Step 6: Create Startup Script
+- Create `start.bat` with the logic described in "Startup Script Requirements"
+- Test the script flow (check node_modules, install if needed, start server, open browser)
+
+### Step 7: Write Documentation
+- Create `README.md` with all sections described in "Documentation Requirements"
+- Include clear, step-by-step instructions for running the application
+- Document all features with explanations of their implementation
+- Add notes about the design system and aesthetic choices
+
+### Step 8: Generate Initial Sample Data (Optional)
+- Add 3-5 sample games in the initial state to showcase the UI immediately
+- Ensure sample data demonstrates different statuses, ratings, and genres
+
+### Step 9: Launch the Application
+- Execute the `start.bat` script to:
+  - Install dependencies (if not already installed)
+  - Start the Vite development server
+  - Automatically open the browser to the running application
+
+## Output Specification
+
+Upon completion, the following must be delivered:
+
+1. **Complete Project Files**:
+   - All source code files (TypeScript, CSS, HTML) as specified in the project structure
+   - Configuration files (package.json, tsconfig.json, vite.config.ts)
+   - Startup script (start.bat)
+   - Documentation (README.md)
+
+2. **Running Application**:
+   - Development server actively running on `http://localhost:5173` (or next available port)
+   - Browser automatically opened to the application URL
+   - Fully functional UI with all 5 features operational
+
+3. **Quality Standards Met**:
+   - Clean, well-commented code
+   - Type-safe TypeScript implementation
+   - Responsive, visually appealing UI matching the specified design (dark gray + neon)
+   - All CRUD operations working correctly
+   - Charts displaying accurate data
+   - Startup script working with single execution
+
+## Constraints & Preferences
+
+- **No External UI Frameworks**: Do not use Material-UI, Ant Design, Bootstrap, or similar component libraries
+- **Lightweight Dependencies**: Minimize npm packages; prefer vanilla implementations where reasonable
+- **Windows Compatibility**: Ensure `start.bat` works on Windows 10/11 with standard PowerShell/Command Prompt
+- **Modern React Patterns**: Use functional components and hooks (no class components)
+- **Performance**: Ensure smooth UI interactions even with 50+ games in the collection
+- **Accessibility**: Use semantic HTML and proper ARIA labels where needed
+- **Browser Compatibility**: Support modern browsers (Chrome, Firefox, Edge, Safari - latest 2 versions)
+
+## Quality Gates
+
+Before marking the task complete, verify:
+
+1. ✓ All 5 features (Add, Edit, Delete, View, Dashboard) are fully implemented and functional
+2. ✓ UI matches the specified design aesthetic (dark gray + neon accents, clean layout, responsive)
+3. ✓ Code includes comprehensive comments explaining logic and design decisions
+4. ✓ `start.bat` successfully installs dependencies and launches the application
+5. ✓ Browser automatically opens to the running application
+6. ✓ `README.md` contains complete instructions and feature explanations
+7. ✓ TypeScript types are defined and used correctly throughout
+8. ✓ No console errors or warnings in the browser developer tools
+9. ✓ Confirmation dialog appears before deleting a game
+10. ✓ Dashboard displays accurate statistics and charts based on the game collection
+
+## Final Instruction
+
+Generate all required files, install dependencies if needed, start the development server, and automatically open the application in the default browser. Ensure the application is fully functional and ready for immediate use without any additional manual steps required from the user.
